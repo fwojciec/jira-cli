@@ -2,6 +2,7 @@ package epic
 
 import (
 	"github.com/spf13/cobra"
+	"github.com/spf13/viper"
 
 	"github.com/ankitpokhrel/jira-cli/internal/cmd/epic/add"
 	"github.com/ankitpokhrel/jira-cli/internal/cmd/epic/create"
@@ -31,6 +32,8 @@ func NewCmdEpic() *cobra.Command {
 
 	list.SetFlags(lc)
 	create.SetFlags(cc)
+
+	_ = viper.BindPFlag("issue.no_input", cc.Flags().Lookup("no-input"))
 
 	return &cmd
 }

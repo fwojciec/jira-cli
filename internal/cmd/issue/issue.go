@@ -2,6 +2,7 @@ package issue
 
 import (
 	"github.com/spf13/cobra"
+	"github.com/spf13/viper"
 
 	"github.com/ankitpokhrel/jira-cli/internal/cmd/issue/assign"
 	"github.com/ankitpokhrel/jira-cli/internal/cmd/issue/clone"
@@ -42,6 +43,8 @@ func NewCmdIssue() *cobra.Command {
 
 	list.SetFlags(lc)
 	create.SetFlags(cc)
+
+	_ = viper.BindPFlag("issue.no_input", cc.Flags().Lookup("no-input"))
 
 	return &cmd
 }

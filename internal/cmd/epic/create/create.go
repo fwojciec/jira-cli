@@ -241,8 +241,7 @@ func parseFlags(flags query.FlagParser) *cmdcommon.CreateParams {
 	template, err := flags.GetString("template")
 	cmdutil.ExitIfError(err)
 
-	noInput, err := flags.GetBool("no-input")
-	cmdutil.ExitIfError(err)
+	noInput := viper.GetBool("issue.no_input")
 
 	debug, err := flags.GetBool("debug")
 	cmdutil.ExitIfError(err)
